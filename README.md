@@ -5,9 +5,19 @@ starter code and github intro
 ## How to run this project
 
 
-Line 1 
+# Team Introduction
 
-Line 2 
 
-Line Paul was here
-## :)
+
+## Emily
+
+
+
+
+## Ethan
+
+
+
+
+## Paul
+Hello, I am Paul. I am willing to put a lot of work in to get a good grade
