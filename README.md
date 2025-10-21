@@ -1,13 +1,13 @@
-# ai-final-project-template
-starter code and github intro
+# Team Introduction
+Welcome to our project! Below, each team member will introduce themselves.
+
+## Emily
+Hi! I’m Emily, and I'm doing my best.
 
 
-## How to run this project
+## Ethan
 
 
-Line 1 
 
-Line 2 
+## Paul
 
-Line Paul was here
-## :)
