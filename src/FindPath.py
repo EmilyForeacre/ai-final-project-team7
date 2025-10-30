@@ -14,7 +14,8 @@ inputfile = sys.argv[1]
 
 try: 
     with open(inputfile, "r") as f:
-        content = f.read()
-        print(content)
+        for line in f:
+            # Process each line of the file
+            print(line.strip())
 except FileNotFoundError:
     print("File not found. Please ensure the file exists.")
