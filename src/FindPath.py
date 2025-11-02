@@ -16,7 +16,7 @@ def inputcleanup(line):    # Cleans up the input line by removing unnecessary te
         locations = line.replace("Delivery locations:", "").strip()
         return [loc.strip() for loc in locations.split(',')]
     else:
-        print("Invalid input line format")
+        raise ValueError("Invalid input line format")
 
 
 def algorithm_select(algo, start_pos, delivery_loca):
