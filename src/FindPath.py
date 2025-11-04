@@ -3,7 +3,7 @@
 #imports
 import sys
 from AStar_Alg import A_Star
-from 
+from Dijkstra_Alg import Dijkstra
 
 # Ethan working on A*/Dijkstra's algorithm
 
