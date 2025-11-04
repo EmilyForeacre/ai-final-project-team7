@@ -2,7 +2,8 @@
 # This should contain the A* or Dijkstra's algorithm implementation for pathfinding.
 #imports
 import sys
-
+from AStar_Alg import A_Star
+from 
 
 # Ethan working on A*/Dijkstra's algorithm
 
@@ -22,7 +23,7 @@ def inputcleanup(line):    # Cleans up the input line by removing unnecessary te
 def algorithm_select(algo, start_pos, delivery_loca):
     if algo == "A*":
         print("A* algorithm selected")
-        ## THIS IS A TEST TO SEE IF I UNDERSTAND CHANGING AND MERGING
+        a_star = A_Star()
     elif algo == "Dijkstra":
         print("Dijkstra's algorithm selected")
     else:
