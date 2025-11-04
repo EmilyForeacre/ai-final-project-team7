@@ -22,6 +22,7 @@ def inputcleanup(line):    # Cleans up the input line by removing unnecessary te
 def algorithm_select(algo, start_pos, delivery_loca):
     if algo == "A*":
         print("A* algorithm selected")
+        ## THIS IS A TEST TO SEE IF I UNDERSTAND CHANGING AND MERGING
     elif algo == "Dijkstra":
         print("Dijkstra's algorithm selected")
     else:
