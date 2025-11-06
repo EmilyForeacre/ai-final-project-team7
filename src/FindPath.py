@@ -8,7 +8,6 @@ import heapq
 from AStar_Alg import AStar
 from Dijkstra_Alg import Dijkstra
 
-# Ethan working on A*/Dijkstra's algorithm
 
 ### Priorities, hight to low
 # ICU, ER, oncology, burn ward
@@ -30,6 +29,14 @@ ward_priority = {
     "Admissions": 1,
     "Isolation Ward": 1
 }
+
+
+# Paul's task is to create the specific order of delivery locations based on priority
+def locaPriority(delivery_loca):
+    # Sort delivery locations based on ward priority
+    sorted_locations = sorted(delivery_loca, key=lambda loc: ward_priority.get(loc, 0), reverse=True)
+    return sorted_locations
+
 
 
 def inputcleanup(line):    # Cleans up the input line by removing unnecessary text
@@ -69,7 +76,9 @@ try:
             start_location = inputcleanup(f.readline())
             print(start_location)
             delivery_locations = inputcleanup(f.readline())
-            print(delivery_locations)
+            print(locaPriority(delivery_locations))
+
+
 
             # for now, simply call the algorithm_select function and print the algorithm selected)
             algorithm_select(algorithm, start_location, delivery_locations)
