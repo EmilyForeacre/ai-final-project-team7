@@ -45,7 +45,7 @@ try:
             delivery_locations = inputcleanup(f.readline())
 
             # for now, simply call the algorithm_select function and print the algorithm selected)
-            print(algorithm_select(algorithm, start_location, delivery_locations))
+            algorithm_select(algorithm, start_location, delivery_locations)
 
         except Exception as e:
             print(f"An error occurred while reading the file: {e}")
