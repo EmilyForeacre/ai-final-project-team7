@@ -101,15 +101,5 @@ def path_finding():
 def get_paths(delivery_locations):
     pass
 
-class FindPath:
-    def __init(self,maze):
-
-        self.maze = maze # MAZE INPUT
-
-        self.rows = len(maze) # TOTAL NUMBER OF ROWS (49)
-        self.cols = len(maze[0]) # TOTAL NUMBER OF COLUMNS (49)
-
-        ## STARTING STATE OF ROBOT
-        # self.agent_pos = (x,y) <--- ADD POSITION WHEN WE KNOW WHERE TO PUT ROBOT TO START
 
 
