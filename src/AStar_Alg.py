@@ -7,5 +7,5 @@ class AStar:
     def __init__(self):
         pass
 
-    def heuristic(self):
-        pass
+    def heuristic(self, pos):
+        return (abs(pos[0] - self.goal_pos[0]) + abs(pos[1] - self.goal_pos[1]))

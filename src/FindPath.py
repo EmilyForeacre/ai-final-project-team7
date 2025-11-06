@@ -67,5 +67,17 @@ except FileNotFoundError:
 except Exception as e:
     print(f"An error has occured: {e}")
 
+def path_finding():
+    pass
+
+class FindPath:
+    def __init(self, start, maze):
+        self.start = start
+        self.maze = maze
+
+        self.rows = len(maze)
+        self.cols = len(maze[0])
+
+        
 
 
