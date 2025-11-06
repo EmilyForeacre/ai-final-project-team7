@@ -2,11 +2,11 @@
 # This should contain the A* or Dijkstra's algorithm implementation for pathfinding.
 #imports
 import sys
+import heapq
 from AStar_Alg import AStar
 from Dijkstra_Alg import Dijkstra
 
 # Ethan working on A*/Dijkstra's algorithm
-
 
 def inputcleanup(line):    # Cleans up the input line by removing unnecessary text
     if "Delivery algorithm:" in line: #if the line contains "Delivery algorithm:", remove that part and return the algorithm name
@@ -19,14 +19,13 @@ def inputcleanup(line):    # Cleans up the input line by removing unnecessary te
     else:
         raise ValueError("Invalid input line format")
 
-
 def algorithm_select(algo, start_pos, delivery_loca):
     if algo == "A*":
         print("A* algorithm selected")
-        a_star = AStar()
+        a_star = AStar(start_pos, delivery_loca)
     elif algo == "Dijkstra":
         print("Dijkstra's algorithm selected")
-        dijkstra = Dijkstra()
+        dijkstra = Dijkstra(start_pos, delivery_loca)
     else:
         print("Invalid algorithm selected")
 
@@ -41,18 +40,30 @@ try:
         try: 
             # Reading the files to get the algorithm, start location, and delivery locations
             # additionally, calling the function inputcleanup to clean the input lines into necessary formats
-            aglorithm = inputcleanup(f.readline())
+            algorithm = inputcleanup(f.readline())
             start_location = inputcleanup(f.readline())
             delivery_locations = inputcleanup(f.readline())
 
             # for now, simply call the algorithm_select function and print the algorithm selected)
-            print(algorithm_select(aglorithm, start_location, delivery_locations))
+            print(algorithm_select(algorithm, start_location, delivery_locations))
 
         except Exception as e:
             print(f"An error occurred while reading the file: {e}")
 
 except FileNotFoundError:
     print("File not found. Please ensure the file exists.")
+
+## READING IN THE MAP WE CREATED
+
+map_file_path = "49x49gridmazematrix.txt"
+
+try:
+    with open(map_file_path, 'r', encoding='utf-8') as file:
+        content = file.read()
+except FileNotFoundError:
+    print(f"Error: The map '{map_file_path}' was not found.")
+except Exception as e:
+    print(f"An error has occured: {e}")
 
 
 
