@@ -4,5 +4,5 @@
 import heapq
 
 class AStar:
-    def __init__(self, maze,):
+    def __init__(self):
         pass
