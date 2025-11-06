@@ -1,6 +1,8 @@
-### Code here soon lol
-# This should contain the A* or Dijkstra's algorithm implementation for pathfinding.
-#imports
+## GROUP 8 FINAL PRESENTATION CODE
+## 18 NOVEMBER 2025
+## CSC 362
+## PAUL ANDERSON, EMILY FOREACRE, ETHAN LAMPONE
+
 import sys
 import heapq
 from AStar_Alg import AStar

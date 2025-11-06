@@ -6,3 +6,6 @@ import heapq
 class AStar:
     def __init__(self):
         pass
+
+    def heuristic(self):
+        pass
