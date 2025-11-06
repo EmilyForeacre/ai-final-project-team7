@@ -15,6 +15,20 @@ from Dijkstra_Alg import Dijkstra
 # surgical ward, maternity ward,
 # hematology pediatric ward 
 # admissions, isolation ward
+ward_priority = {
+    "ICU": 5,
+    "ER": 5,
+    "Oncology": 5,
+    "Burn Ward": 5,
+    "Surgical Ward": 4,
+    "Maternity Ward": 4,
+    "Hematology": 3,
+    "Pediatric Ward": 3,
+    "Medical Ward": 2,
+    "General Ward": 2,
+    "Admissions": 1,
+    "Isolation Ward": 1
+}
 
 def inputcleanup(line):    # Cleans up the input line by removing unnecessary text
     if "Delivery algorithm:" in line: #if the line contains "Delivery algorithm:", remove that part and return the algorithm name
