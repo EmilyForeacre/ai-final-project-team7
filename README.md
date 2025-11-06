@@ -1,4 +1,12 @@
 # Group 7's Hospital AI Project
+This project was created to help a robot nurse find its way quickly and efficiently between wards using either the A* or Dijsktra algorithms. 
+
+To run this project, simply download the files and run the command.
+```
+python FindPath.py inputfile.txt
+```
+To change the algorithm, start position, and delivery locations, open the inputfile.txt and change the values after the colon.**The program will not work if the statements before the colon or the colon itself is removed.**
+
 
 ## A brief summery of what each team member has worked on since the beginning of the project
 ### Emily 
