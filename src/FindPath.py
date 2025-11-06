@@ -1,6 +1,8 @@
-### Code here soon lol
-# This should contain the A* or Dijkstra's algorithm implementation for pathfinding.
-#imports
+## GROUP 8 FINAL PRESENTATION CODE
+## 18 NOVEMBER 2025
+## CSC 362
+## PAUL ANDERSON, EMILY FOREACRE, ETHAN LAMPONE
+
 import sys
 import heapq
 from AStar_Alg import AStar
@@ -41,8 +43,11 @@ try:
             # Reading the files to get the algorithm, start location, and delivery locations
             # additionally, calling the function inputcleanup to clean the input lines into necessary formats
             algorithm = inputcleanup(f.readline())
+            print(algorithm)
             start_location = inputcleanup(f.readline())
+            print(start_location)
             delivery_locations = inputcleanup(f.readline())
+            print(delivery_locations)
 
             # for now, simply call the algorithm_select function and print the algorithm selected)
             algorithm_select(algorithm, start_location, delivery_locations)
@@ -59,11 +64,27 @@ map_file_path = "49x49gridmazematrix.txt"
 
 try:
     with open(map_file_path, 'r', encoding='utf-8') as file:
-        content = file.read()
+        maze = file.read()
 except FileNotFoundError:
     print(f"Error: The map '{map_file_path}' was not found.")
 except Exception as e:
     print(f"An error has occured: {e}")
 
+def path_finding():
+    pass
+
+def get_paths(delivery_locations):
+    pass
+
+class FindPath:
+    def __init(self,maze):
+
+        self.maze = maze # MAZE INPUT
+
+        self.rows = len(maze) # TOTAL NUMBER OF ROWS (49)
+        self.cols = len(maze[0]) # TOTAL NUMBER OF COLUMNS (49)
+
+        ## STARTING STATE OF ROBOT
+        # self.agent_pos = (x,y) <--- ADD POSITION WHEN WE KNOW WHERE TO PUT ROBOT TO START
 
 
