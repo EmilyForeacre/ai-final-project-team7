@@ -9,12 +9,8 @@ from AStar_Alg import AStar
 from Dijkstra_Alg import Dijkstra
 
 
-### Priorities, hight to low
-# ICU, ER, oncology, burn ward
-# surgical ward, maternity ward,
-# hematology, pediatric ward 
-# medical ward, general ward
-# admissions, isolation ward
+
+# Establishing ward priority dictionary, 5 being highest priority, 1 being lowest priority
 ward_priority = {
     "ICU": 5,
     "ER": 5,
@@ -31,7 +27,7 @@ ward_priority = {
 }
 
 
-# Paul's task is to create the specific order of delivery locations based on priority
+# LocaPriority function sorts delivery locations based on ward priority established by the ward_priority dictionary
 def locaPriority(delivery_loca):
     # Sort delivery locations based on ward priority
     sorted_locations = sorted(delivery_loca, key=lambda loc: ward_priority.get(loc, 0), reverse=True)
@@ -72,11 +68,9 @@ try:
             # Reading the files to get the algorithm, start location, and delivery locations
             # additionally, calling the function inputcleanup to clean the input lines into necessary formats
             algorithm = inputcleanup(f.readline())
-            print(algorithm)
             start_location = inputcleanup(f.readline())
-            print(start_location)
             delivery_locations = inputcleanup(f.readline())
-            print(locaPriority(delivery_locations))
+            delivery_locations = locaPriority(delivery_locations)
 
 
 
