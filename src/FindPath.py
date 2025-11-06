@@ -8,8 +8,6 @@ import heapq
 from AStar_Alg import AStar
 from Dijkstra_Alg import Dijkstra
 
-
-
 # Establishing ward priority dictionary, 5 being highest priority, 1 being lowest priority
 ward_priority = {
     "ICU": 5,
@@ -26,14 +24,11 @@ ward_priority = {
     "Isolation Ward": 1
 }
 
-
 # LocaPriority function sorts delivery locations based on ward priority established by the ward_priority dictionary
 def locaPriority(delivery_loca):
     # Sort delivery locations based on ward priority
     sorted_locations = sorted(delivery_loca, key=lambda loc: ward_priority.get(loc, 0), reverse=True)
     return sorted_locations
-
-
 
 def inputcleanup(line):    # Cleans up the input line by removing unnecessary text
     if "Delivery algorithm:" in line: #if the line contains "Delivery algorithm:", remove that part and return the algorithm name
@@ -47,12 +42,15 @@ def inputcleanup(line):    # Cleans up the input line by removing unnecessary te
         raise ValueError("Invalid input line format")
 
 def algorithm_select(algo, start_pos, delivery_loca):
+
     if algo == "A*":
         print("A* algorithm selected")
         a_star = AStar(start_pos, delivery_loca)
+
     elif algo == "Dijkstra":
         print("Dijkstra's algorithm selected")
         dijkstra = Dijkstra(start_pos, delivery_loca)
+
     else:
         print("Invalid algorithm selected")
 
@@ -71,8 +69,6 @@ try:
             start_location = inputcleanup(f.readline())
             delivery_locations = inputcleanup(f.readline())
             delivery_locations = locaPriority(delivery_locations)
-
-
 
             # for now, simply call the algorithm_select function and print the algorithm selected)
             algorithm_select(algorithm, start_location, delivery_locations)
