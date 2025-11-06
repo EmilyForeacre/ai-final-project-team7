@@ -13,8 +13,10 @@ from Dijkstra_Alg import Dijkstra
 ### Priorities, hight to low
 # ICU, ER, oncology, burn ward
 # surgical ward, maternity ward,
-# hematology pediatric ward 
+# hematology, pediatric ward 
+# medical ward, general ward
 # admissions, isolation ward
+
 
 def inputcleanup(line):    # Cleans up the input line by removing unnecessary text
     if "Delivery algorithm:" in line: #if the line contains "Delivery algorithm:", remove that part and return the algorithm name
