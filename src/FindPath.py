@@ -1,4 +1,4 @@
-## GROUP 8 FINAL PRESENTATION CODE
+## GROUP 7 FINAL PRESENTATION CODE
 ## 18 NOVEMBER 2025
 ## CSC 362
 ## PAUL ANDERSON, EMILY FOREACRE, ETHAN LAMPONE
@@ -7,6 +7,7 @@ import sys
 import heapq
 from AStar_Alg import AStar
 from Dijkstra_Alg import Dijkstra
+from ward_coords import ward_coords
 
 # Establishing ward priority dictionary, 5 being highest priority, 1 being lowest priority
 ward_priority = {
@@ -23,6 +24,9 @@ ward_priority = {
     "Admissions": 1,
     "Isolation Ward": 1
 }
+## -----------------------------------------------------
+# FUNCTIONS USED IN MAIN ******
+## -----------------------------------------------------
 
 # LocaPriority function sorts delivery locations based on ward priority established by the ward_priority dictionary
 def locaPriority(delivery_loca):
@@ -41,15 +45,17 @@ def inputcleanup(line):    # Cleans up the input line by removing unnecessary te
     else:
         raise ValueError("Invalid input line format")
 
-def algorithm_select(algo, start_pos, delivery_loca):
+def algorithm_select(algo, start_pos, delivery_loca, coordinates):
 
-    if algo == "A*":
-        print("A* algorithm selected")
-        a_star = AStar(start_pos, delivery_loca)
+    if algo == "A*": # SELECT THE A* ALGORITHM
+        print("A* algorithm has been selected!")
+        start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
+        a_star = AStar(start_coord, actual_coords)
 
     elif algo == "Dijkstra":
-        print("Dijkstra's algorithm selected")
-        dijkstra = Dijkstra(start_pos, delivery_loca)
+        print("Dijkstra's algorithm has been selected!")
+        start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
+        dijkstra = Dijkstra(start_coord, actual_coords)
 
     else:
         print("Invalid algorithm selected")
@@ -57,45 +63,65 @@ def algorithm_select(algo, start_pos, delivery_loca):
 # Reading the input of a file given 1 argument from the command prompt
 # said arguement is going to be inputfile.txt
 # When running the command for this file, it will be: python FindPath.py inputfile.txt
-inputfile = sys.argv[1]
+# inputfile = sys.argv[1]
 
 # Try-except block for file reading and error handling
-try: 
-    with open(inputfile, "r") as f:
-        try: 
-            # Reading the files to get the algorithm, start location, and delivery locations
-            # additionally, calling the function inputcleanup to clean the input lines into necessary formats
-            algorithm = inputcleanup(f.readline())
-            start_location = inputcleanup(f.readline())
-            delivery_locations = inputcleanup(f.readline())
-            delivery_locations = locaPriority(delivery_locations)
+def read_input_files(inputfile, coordinates):
+    try: 
+        with open(inputfile, "r") as f:
+            try: 
+                # Reading the files to get the algorithm, start location, and delivery locations
+                # additionally, calling the function inputcleanup to clean the input lines into necessary formats
+                algorithm = inputcleanup(f.readline())
+                start_location = inputcleanup(f.readline())
+                delivery_locations = inputcleanup(f.readline())
+                delivery_locations = locaPriority(delivery_locations)
 
-            # for now, simply call the algorithm_select function and print the algorithm selected)
-            algorithm_select(algorithm, start_location, delivery_locations)
+                # for now, simply call the algorithm_select function and print the algorithm selected)
+                algorithm_select(algorithm, start_location, delivery_locations, coordinates)
 
-        except Exception as e:
-            print(f"An error occurred while reading the file: {e}")
+            except Exception as e:
+                print(f"An error occurred while reading the file: {e}")
 
-except FileNotFoundError:
-    print("File not found. Please ensure the file exists.")
+    except FileNotFoundError:
+        print("File not found. Please ensure the file exists.")
 
 ## READING IN THE MAP WE CREATED
 
-map_file_path = "49x49gridmazematrix.txt"
+def read_maze_file(maze):
+    try:
+        with open(map_file_path, 'r', encoding='utf-8') as file:
+            maze = file.read()
+    except FileNotFoundError:
+        print(f"Error: The map '{map_file_path}' was not found.")
+    except Exception as e:
+        print(f"An error has occured: {e}")
 
-try:
-    with open(map_file_path, 'r', encoding='utf-8') as file:
-        maze = file.read()
-except FileNotFoundError:
-    print(f"Error: The map '{map_file_path}' was not found.")
-except Exception as e:
-    print(f"An error has occured: {e}")
+    return maze # RETURN THE MAZE 
 
-def path_finding():
-    pass
+def get_coordinates(start_location, d_locations, coordinates):
+    actual_start = coordinates[start_location] if start_location in coordinates else "Error: Room not found."
+    go_to_coordinates = set() ## EMPTY SET FOR ACTUAL LOCATIONS TO GO TO
+    for location in d_locations:
+        if location in coordinates:
+            go_to_coordinates.add(coordinates[location])
+    return actual_start, go_to_coordinates
 
-def get_paths(delivery_locations):
-    pass
+## ---------------------------------------------------
+# MAIN FUNCTION USED TO RUN ALGORITHM
+## ---------------------------------------------------
 
+def main():
+    lines = read_input_files(input_file, ward_coords)
+    maze = read_maze_file(map_file_path)
+    print("testing")
 
+## ---------------------------------------------------
+
+if __name__ == "__main__":
+    input_file = sys.argv[1] # INPUT FILE
+    map_file_path = "49x49gridmazematrix.txt" # MAZE FILE
+    coordinates = ward_coords # WARD COORDINATES FROM "ward_coords.py"
+    # ward_priority = locaPriority(ward_priority) **** CHECK!!!!! ******
+    main() # MAIN FUNCTION
 
