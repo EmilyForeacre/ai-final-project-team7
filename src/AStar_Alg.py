@@ -27,3 +27,16 @@ class AStar:
             else:
                  neighbors.append(neighbor)
         return neighbors
+
+    def run_alg(self, start, goal): ## THIS FUNCTION RUNS THE A* ALGORITHM
+         
+         start_set = []
+         heapq.heappush(start_set, (0,start))
+         path = {}
+
+         g_score = {start: 0}
+         f_score = {start:0}
+
+         while start_set:
+              pass 
+              ## add more later
