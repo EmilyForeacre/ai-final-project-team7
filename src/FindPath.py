@@ -52,6 +52,9 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates):
         start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
         a_star = AStar(start_coord, actual_coords)
 
+        for path in actual_coords:
+            pass # CONTINUE ...
+
     elif algo == "Dijkstra":
         print("Dijkstra's algorithm has been selected!")
         start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
