@@ -8,8 +8,8 @@ class AStar:
         self.start_coord = start_coord
         self.coords = list(coords)
 
-    def heuristic(self, pos):
-        return (abs(pos[0] - self.goal_pos[0]) + abs(pos[1] - self.goal_pos[1]))
+    def heuristic(self, start, goal):
+        return (abs(self.start[0] - self.goal[0]) + abs(self.start[1] - self.goal[1]))
     
     def get_neighbors(self, coord):
         x,y = coord

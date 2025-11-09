@@ -2,7 +2,7 @@
 ## IT INTO THE MAIN FILE AT THE VERY BEGINNING
 
 class Dijkstra:
-    def __init__(self):
+    def __init__(self, start_coord, coords, grid=None):
         pass
 
     def heuristic(self):
