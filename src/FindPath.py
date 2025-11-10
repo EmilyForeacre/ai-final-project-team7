@@ -46,7 +46,7 @@ def inputcleanup(line):    # Cleans up the input line by removing unnecessary te
         raise ValueError("Invalid input line format")
 
 def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
-    start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
+    start_coord, targets = get_coordinates(start_pos, delivery_loca,coordinates)
     current = start_coord
 
     for target in targets:
