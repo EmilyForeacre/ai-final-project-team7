@@ -94,20 +94,31 @@ def read_input_files(inputfile, coordinates):
 def read_maze_file(maze):
     try:
         with open(map_file_path, 'r', encoding='utf-8') as file:
-            maze = file.read()
+            exec(file.read(), maze_globals() # small changes 11/10/2025
+        return maze_globals['maze']
+
     except FileNotFoundError:
         print(f"Error: The map '{map_file_path}' was not found.")
+        sys.exit(1)
     except Exception as e:
         print(f"An error has occured: {e}")
+        sys.exit(1)
 
     return maze # RETURN THE MAZE 
+    
+# get_ward_name fuction returns the name of the ward associated with the coord 11/10/2025
+def get_ward_name(coord, coordinates):
+    for name, c in coordinates.items():
+        if c == coord:
+            return name
+        return str(coor)
 
 def get_coordinates(start_location, d_locations, coordinates):
     actual_start = coordinates[start_location] if start_location in coordinates else "Error: Room not found."
-    go_to_coordinates = set() ## EMPTY SET FOR ACTUAL LOCATIONS TO GO TO
+    go_to_coordinates = []
     for location in d_locations:
         if location in coordinates:
-            go_to_coordinates.add(coordinates[location])
+            go_to_coordinates.append(coordinates[location])
     return actual_start, go_to_coordinates
 
 ## ---------------------------------------------------
