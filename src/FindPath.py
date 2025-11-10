@@ -45,23 +45,38 @@ def inputcleanup(line):    # Cleans up the input line by removing unnecessary te
     else:
         raise ValueError("Invalid input line format")
 
-def algorithm_select(algo, start_pos, delivery_loca, coordinates):
+def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
+    start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
+    current = start_coord
 
-    if algo == "A*": # SELECT THE A* ALGORITHM
-        print("A* algorithm has been selected!")
-        start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
-        a_star = AStar(start_coord, actual_coords)
+    for target in targets:
+        if algo == "A*": # SELECT THE A* ALGORITHM
+            print("A* algorithm has been selected!")
+            print(f"Finding a path from {current} to {target}")
+            algo_select = AStar(maze)
+            path = algo_select.find_path(current, target)
+            ## start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
+            ## a_star = AStar(start_coord, actual_coords)
 
-        for path in actual_coords:
-            pass # CONTINUE ...
+        ##for path in actual_coords:
+            ##pass # CONTINUE ...
 
-    elif algo == "Dijkstra":
-        print("Dijkstra's algorithm has been selected!")
-        start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
-        dijkstra = Dijkstra(start_coord, actual_coords)
+        elif algo == "Dijkstra":
+            print("Dijkstra's algorithm has been selected!")
+            print(f"Finding a path from {current} to {target}")
+            algo_select = Dijkstra(maze)
+            path = algo_select.find_path(current,target)
+            ##start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
+            ##dijkstra = Dijkstra(start_coord, actual_coords)
 
-    else:
-        print("Invalid algorithm selected")
+        else:
+            print("Invalid algorithm selected")
+            return
+
+        print(f" A path had been found in ({len(path)} steps")
+        current = target # after you find the first delivery location your current location 
+                         # changes to the target. The target becomes the next start_coord.
+                         
 
 # Reading the input of a file given 1 argument from the command prompt
 # said arguement is going to be inputfile.txt
@@ -69,7 +84,7 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates):
 # inputfile = sys.argv[1]
 
 # Try-except block for file reading and error handling
-def read_input_files(inputfile, coordinates):
+def read_input_files(inputfile):
     try: 
         with open(inputfile, "r") as f:
             try: 
@@ -79,9 +94,9 @@ def read_input_files(inputfile, coordinates):
                 start_location = inputcleanup(f.readline())
                 delivery_locations = inputcleanup(f.readline())
                 delivery_locations = locaPriority(delivery_locations)
-
+                return algorithm, start_location, delivery_locations
                 # for now, simply call the algorithm_select function and print the algorithm selected)
-                algorithm_select(algorithm, start_location, delivery_locations, coordinates)
+                ## algorithm_select(algorithm, start_location, delivery_locations, coordinates)
 
             except Exception as e:
                 print(f"An error occurred while reading the file: {e}")
@@ -93,9 +108,10 @@ def read_input_files(inputfile, coordinates):
 
 def read_maze_file(maze):
     try:
+        maze_globals = {}
         with open(map_file_path, 'r', encoding='utf-8') as file:
-            exec(file.read(), maze_globals) # small changes 11/10/2025
-        return maze_globals['maze']
+            exec(file.read(), maze_globals)
+        return maze_globals['maze'] # RETURN THE MAZE
 
     except FileNotFoundError:
         print(f"Error: The map '{map_file_path}' was not found.")
@@ -104,7 +120,7 @@ def read_maze_file(maze):
         print(f"An error has occured: {e}")
         sys.exit(1)
 
-    return maze # RETURN THE MAZE 
+    ## return maze # RETURN THE MAZE 
     
 # get_ward_name fuction returns the name of the ward associated with the coord 11/10/2025
 def get_ward_name(coord, coordinates):
@@ -126,8 +142,11 @@ def get_coordinates(start_location, d_locations, coordinates):
 ## ---------------------------------------------------
 
 def main():
-    lines = read_input_files(input_file, ward_coords)
+    algorithm, start_location, delivery_locations = read_input_files(input_file)
+    ## lines = read_input_files(input_file, ward_coords)
     maze = read_maze_file(map_file_path)
+    algorithm_select(algorithm, start_location, delivery_locations, ward_coords, maze)
+
     print("testing")
 
 ## ---------------------------------------------------
@@ -135,7 +154,7 @@ def main():
 if __name__ == "__main__":
     input_file = sys.argv[1] # INPUT FILE
     map_file_path = "49x49gridmazematrix.txt" # MAZE FILE
-    coordinates = ward_coords # WARD COORDINATES FROM "ward_coords.py"
+    ## coordinates = ward_coords # WARD COORDINATES FROM "ward_coords.py"
     # ward_priority = locaPriority(ward_priority) **** CHECK!!!!! ******
     main() # MAIN FUNCTION
 
