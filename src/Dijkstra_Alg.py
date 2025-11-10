@@ -29,7 +29,7 @@ class Dijkstra:
                             came_from[(nx,ny)] = current
         return []
 
-    def reconstruct_path(sekf,came_from,start,goal):
+    def reconstruct_path(self,came_from,start,goal):
         path = []
         current = goal
         while current != start:
