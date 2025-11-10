@@ -94,7 +94,7 @@ def read_input_files(inputfile, coordinates):
 def read_maze_file(maze):
     try:
         with open(map_file_path, 'r', encoding='utf-8') as file:
-            exec(file.read(), maze_globals() # small changes 11/10/2025
+            exec(file.read(), maze_globals) # small changes 11/10/2025
         return maze_globals['maze']
 
     except FileNotFoundError:
@@ -111,7 +111,7 @@ def get_ward_name(coord, coordinates):
     for name, c in coordinates.items():
         if c == coord:
             return name
-        return str(coor)
+        return str(coord)
 
 def get_coordinates(start_location, d_locations, coordinates):
     actual_start = coordinates[start_location] if start_location in coordinates else "Error: Room not found."
