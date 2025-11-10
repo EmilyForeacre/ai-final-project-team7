@@ -5,9 +5,9 @@
 
 import sys
 import heapq
-from AStar_Alg import AStar
-from Dijkstra_Alg import Dijkstra
-from ward_coords import ward_coords
+from AStar_Alg import AStar # IMPORT A* TO USE FUNCTIONS WITHIN THE CLASS
+from Dijkstra_Alg import Dijkstra # IMPORT DIJKSTRA TO USE FUNCTIONS WITHIN THE CLASS
+from ward_coords import ward_coords # IMPORT VARIABLES
 
 # Establishing ward priority dictionary, 5 being highest priority, 1 being lowest priority
 ward_priority = {
