@@ -90,7 +90,7 @@ class maze_class:
         self.cells = [[Cell(x, y, maze_file[x][y] == 1) for y in range(self.cols)] for x in range(self.rows)]
 
         # setting up the canvase
-        self.cell_size = 15 # the size of each square
+        self.cell_size = 25 # the size of each square
         self.canvas = tk.Canvas(root, width=self.cols * self.cell_size, height=self.rows * self.cell_size, bg='white')
         self.canvas.pack()
 
