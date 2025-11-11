@@ -70,6 +70,9 @@ class maze_class:
         [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
         [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
     ]
+
+    startposition = (0,0) # place holder position to be passed through when FindPath calls the maze_class
+
     def __init__(self, root, maze_file):
         # saving variables to the self
         self.root = root
@@ -78,6 +81,9 @@ class maze_class:
         # getting rows and columns
         self.rows = len(maze_file)
         self.cols = len(maze_file[0])
+
+        ## agent starting position
+        self.agent_pos = maze_class.startposition 
 
         # creating cell grid
         self.cells = [[Cell(x, y, maze_file[x][y] == 1) for y in range(self.cols)] for x in range(self.rows)]
@@ -96,6 +102,11 @@ class maze_class:
                 color = 'maroon' if self.maze[x][y] == 1 else 'white'
                 self.canvas.create_rectangle(y * self.cell_size, x * self.cell_size, (y + 1) * self.cell_size, (x + 1) * self.cell_size, fill=color)
 
+
+    def move_agent(self, path):
+        self.canvas.create_rectangle(self.agent_pos[1] * self.cell_size, self.agent_pos[0] * self.cell_size, 
+                                    (self.agent_pos[1] + 1) * self.cell_size, (self.agent_pos[0] + 1) * self.cell_size, 
+                                    fill='navy', tags="agent")
 
     def run_maze():
         # setting the root and title
