@@ -52,6 +52,8 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
     start_coord, targets = get_coordinates(start_pos, delivery_loca,coordinates)
     current = start_coord
 
+    maze_class.startposition = start_coord  # Set the agent's starting position for GUI
+
     # A* algorithm selection
     if algo == "A*": 
         print("A* algorithm has been selected!")
@@ -86,7 +88,7 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
             print(f" A path had been found in ({len(path)}) steps")
             #change the current position for next target to current
             current = target
-            
+
         # runs the maze GUI upon completetion of Dijkstra's algorithm
         maze_class.run_maze()
     
