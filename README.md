@@ -7,6 +7,11 @@ python FindPath.py inputfile.txt
 ```
 To change the algorithm, start position, and delivery locations, open the inputfile.txt and change the values after the colon. **The program will not work if the statements before the colon or the colon itself is removed.**
 
+```
+Delivery algorithm: Dijkstra
+Start location: Admissions
+Delivery locations: Hematology,ICU,Oncology
+```
 
 ## A brief summery of what each team member has worked on since the beginning of the project
 ### Emily 
