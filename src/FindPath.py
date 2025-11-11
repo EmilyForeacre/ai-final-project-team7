@@ -49,33 +49,40 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
     start_coord, targets = get_coordinates(start_pos, delivery_loca,coordinates)
     current = start_coord
 
-    for target in targets:
-        if algo == "A*": # SELECT THE A* ALGORITHM
-            print("A* algorithm has been selected!")
+    # A* algorithm selection
+    if algo == "A*": 
+        print("A* algorithm has been selected!")
+        # for each target in the delivery locations, find the path from current to target
+        for target in targets:
             print(f"Finding a path from {current} to {target}")
             algo_select = AStar(maze)
             path = algo_select.find_path(current, target)
             ## start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
             ## a_star = AStar(start_coord, actual_coords)
 
-        ##for path in actual_coords:
-            ##pass # CONTINUE ...
+            print(f" A path had been found in ({len(path)}) steps")
+            #change the current position for next target to current
+            current = target
 
-        elif algo == "Dijkstra":
-            print("Dijkstra's algorithm has been selected!")
+    # Dijkstra's algorithm selection
+    elif algo == "Dijkstra":
+        print("Dijkstra's algorithm has been selected!")
+        # for each target in the delivery locations, find the path from current to target
+        for target in targets:
             print(f"Finding a path from {current} to {target}")
             algo_select = Dijkstra(maze)
             path = algo_select.find_path(current,target)
             ##start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
             ##dijkstra = Dijkstra(start_coord, actual_coords)
 
-        else:
-            print("Invalid algorithm selected")
-            return
-
-        print(f" A path had been found in ({len(path)} steps")
-        current = target # after you find the first delivery location your current location 
-                         # changes to the target. The target becomes the next start_coord.
+            print(f" A path had been found in ({len(path)}) steps")
+            #change the current position for next target to current
+            current = target
+    
+    else: 
+        print("Invalid algorithm selected")
+        return
+    
                          
 
 # Reading the input of a file given 1 argument from the command prompt
