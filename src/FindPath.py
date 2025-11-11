@@ -3,11 +3,14 @@
 ## CSC 362
 ## PAUL ANDERSON, EMILY FOREACRE, ETHAN LAMPONE
 
+### -----------------------------------------------------
 import sys
 import heapq
 from AStar_Alg import AStar # IMPORT A* TO USE FUNCTIONS WITHIN THE CLASS
 from Dijkstra_Alg import Dijkstra # IMPORT DIJKSTRA TO USE FUNCTIONS WITHIN THE CLASS
 from ward_coords import ward_coords # IMPORT VARIABLES
+from diplay import maze_class # IMPORT MAZE DATA for GUI purposes
+### -----------------------------------------------------
 
 # Establishing ward priority dictionary, 5 being highest priority, 1 being lowest priority
 ward_priority = {
