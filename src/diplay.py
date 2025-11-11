@@ -72,6 +72,7 @@ class maze_class:
     ]
 
     startposition = (0,0) # place holder position to be passed through when FindPath calls the maze_class
+    route = [] # place holder for the route to be passed through when FindPath calls the maze_class
 
     def __init__(self, root, maze_file):
         # saving variables to the self
@@ -104,6 +105,10 @@ class maze_class:
 
 
     def move_agent(self, path):
+
+
+
+        # changes color of rectangle to be the agent color
         self.canvas.create_rectangle(self.agent_pos[1] * self.cell_size, self.agent_pos[0] * self.cell_size, 
                                     (self.agent_pos[1] + 1) * self.cell_size, (self.agent_pos[0] + 1) * self.cell_size, 
                                     fill='navy', tags="agent")
@@ -115,6 +120,8 @@ class maze_class:
 
         # running the maze
         app = maze_class(root, maze_class.maze_data)
+        root.bind("<KeyPress>", app.move_agent)
+
         root.mainloop()
 
 
