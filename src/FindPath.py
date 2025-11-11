@@ -57,10 +57,11 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
     # A* algorithm selection
     if algo == "A*": 
         print("A* algorithm has been selected!")
+        algo_select = AStar(maze)
         # for each target in the delivery locations, find the path from current to target
         for target in targets:
             print(f"Finding a path from {current} to {target}")
-            algo_select = AStar(maze)
+            
             path = algo_select.find_path(current, target)
 
             
@@ -72,15 +73,17 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
             current = target
 
         # runs the maze GUI upon completetion of A* algorithm
+
         maze_class.run_maze()
 
     # Dijkstra's algorithm selection
     elif algo == "Dijkstra":
         print("Dijkstra's algorithm has been selected!")
+        algo_select = Dijkstra(maze)
         # for each target in the delivery locations, find the path from current to target
         for target in targets:
             print(f"Finding a path from {current} to {target}")
-            algo_select = Dijkstra(maze)
+            
             path = algo_select.find_path(current,target)
             ##start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
             ##dijkstra = Dijkstra(start_coord, actual_coords)
@@ -90,6 +93,7 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
             current = target
 
         # runs the maze GUI upon completetion of Dijkstra's algorithm
+        maze_class.route = algo_select.pathing
         maze_class.run_maze()
     
     else: 
