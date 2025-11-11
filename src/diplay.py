@@ -3,17 +3,15 @@
 import tkinter as tk
 import numpy as np
 
+# Cell 
 class Cell:
+    # simple definition of a cell in the maze, including x,y, and if it is a wall.
     def __init__(self, x, y, is_wall=False):
         self.x = x
         self.y = y
         self.is_wall = is_wall
-        self.g = float("inf")
-        self.h = 0
-        self.f = float("inf")
-        self.parent = None
 
-
+    # comparison function
     def __lt__(self, other): 
         return self.f < other.f
 
@@ -27,17 +25,17 @@ class maze_class:
         self.rows = len(maze_file)
         self.cols = len(maze_file[0])
 
-        print(self.rows, self.cols)
-
         # creating cell grid
         self.cells = [[Cell(x, y, maze_file[x][y] == 1) for y in range(self.cols)] for x in range(self.rows)]
 
-        self.cell_size = 15
+        # setting up the canvase
+        self.cell_size = 15 # the size of each square
         self.canvas = tk.Canvas(root, width=self.cols * self.cell_size, height=self.rows * self.cell_size, bg='white')
         self.canvas.pack()
 
         self.draw_maze()
     
+    # drawing the maze, adding colors for walls.
     def draw_maze(self): 
         for x in range(self.rows): 
             for y in range(self.cols): 
@@ -45,9 +43,9 @@ class maze_class:
                 self.canvas.create_rectangle(y * self.cell_size, x * self.cell_size, (y + 1) * self.cell_size, (x + 1) * self.cell_size, fill=color)
 
 
-# importing the maze file
-#maze_data = "49x49gridmazematrix.txt"
-
+# 49x49 maze from 49x49gridmazematrix.txt
+# Importing from a file did not work reliably, so hardcoding the maze data here.
+# 0 = path, 1 = wall
 maze_data = [
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
     [1,1,1,1,1,0,0,0,0,1,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
@@ -100,9 +98,10 @@ maze_data = [
     [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 ]
 
+# setting the root and title
 root = tk.Tk()
 root.title("Maze Visualization")
 
+# running the maze
 app = maze_class(root, maze_data)
-
 root.mainloop()
