@@ -3,6 +3,9 @@
 import heapq
 
 class Dijkstra:
+
+    pathing = []  # List to store the path for GUI purposes
+
     def __init__(self, maze):
         self.maze = maze
         self.rows = len(maze)
@@ -18,6 +21,7 @@ class Dijkstra:
             cost, current = heapq.heappop(queue)
             
             if current == goal:
+                Dijkstra.pathing.append(self.reconstruct_path(came_from,start,goal))  # Store the path for GUI purposes
                 return self.reconstruct_path(came_from, start, goal)
                 
             x,y = current
