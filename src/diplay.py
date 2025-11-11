@@ -107,14 +107,3 @@ class maze_class:
         root.mainloop()
 
 
-
-
-        # setting the root and title
-        root = tk.Tk()
-        root.title("Maze Visualization")
-
-        # running the maze
-        app = maze_class(root, maze_class.maze_data)
-        root.mainloop()
-
-
