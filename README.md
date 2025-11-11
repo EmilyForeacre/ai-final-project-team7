@@ -23,6 +23,7 @@ To change the algorithm, start position, and delivery locations, open the inputf
 - Created FindPath.py
 - Created File reading and string cleanup function
 - Created priority sorting to get wards in order
+- Created and programmed GUI component
 
 
 
