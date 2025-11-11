@@ -106,12 +106,17 @@ class maze_class:
 
     def move_agent(self, path):
 
+        # maze_class.router contains the routes to each individual target
+        # Iterate through each route
+        for routes in maze_class.route:
+            # Iterate through each position in the route
+            for position in routes:
+                            # Update agent position, redraw agent as blue square
+                            self.canvas.create_rectangle(position[1] * self.cell_size, position[0] * self.cell_size, 
+                                        (position[1] + 1) * self.cell_size, (position[0] + 1) * self.cell_size, 
+                                        fill='navy', tags="agent")
 
 
-        # changes color of rectangle to be the agent color
-        self.canvas.create_rectangle(self.agent_pos[1] * self.cell_size, self.agent_pos[0] * self.cell_size, 
-                                    (self.agent_pos[1] + 1) * self.cell_size, (self.agent_pos[0] + 1) * self.cell_size, 
-                                    fill='navy', tags="agent")
 
     def run_maze():
         # setting the root and title
