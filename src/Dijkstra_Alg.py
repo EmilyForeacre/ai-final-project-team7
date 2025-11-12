@@ -12,6 +12,7 @@ class Dijkstra:
         self.cols = len(maze[0])
 
     def find_path(self, start, goal):
+        
         queue = []
         heapq.heappush(queue, (0,start))
         came_from = {}
