@@ -4,40 +4,71 @@
 import heapq
 
 class AStar:
-    def __init__(self, start_coord, coords, grid=None):
-        self.start_coord = start_coord
-        self.coords = list(coords)
+
+    pathing = [] # LIST TO STORE PATH FOR GUI PURPOSES
+
+    def __init__(self, maze):
+        self.maze = maze
+        self.rows = len(maze)
+        self.cols = len(maze[0])
 
     def heuristic(self, start, goal):
-        return (abs(self.start[0] - self.goal[0]) + abs(self.start[1] - self.goal[1]))
+        return (abs(start[0] - goal[0]) + abs(start[1] - goal[1]))
     
-    def get_neighbors(self, coord):
-        x,y = coord
-        directions = [(0,1), (1,0), (-1,0), (0,-1)] # ONLY HORIZONTAL MOVEMENTS
-        neighbors = [] # EMPTY NEIGHBORS LIST
-        for dx, dy in directions: 
-            new_x, new_y = x + dx, y + dy
-            neighbor = (new_x, new_y)
+    def get_neighbors(self, node):
 
-            if (0 <= neighbor[0] < len(self.grid) and
-                    0 <= neighbor[1] < len(self.grid[0]) and
-                    self.grid[neighbor[0]][neighbor[1]] != 1):  # 1 = obstacle
-                    neighbors.append(neighbor)
-
+        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)] # ONLY HORIZONTAL DIRECTIONS
+        neighbors = [] # EMPTY NEIGHBOR LIST
+        for dx, dy in directions: # ITERATE THROUGH EACH DIRECTION
+            neighbor = (node[0] + dx, node[1] + dy)
+            if self.maze:
+                # CHECKING GRID BOUNDARIES
+                if (0 <= neighbor[0] < len(self.maze) and # NOT GOING OUT OF BOUNDS IN ROWS
+                    0 <= neighbor[1] < len(self.maze[0]) and # NOT GOING OUT OF BOUNDS IN COLUMNS
+                    self.maze[neighbor[0]][neighbor[1]] != 1): # NOT GOING TO HIT A WALL
+                    neighbors.append(neighbor) # APPEND THE NEW NEIGHBOR
             else:
-                 neighbors.append(neighbor)
+                neighbors.append(neighbor)
+
         return neighbors
 
-    def find_path(self, maze): ## THIS FUNCTION RUNS THE A* ALGORITHM
-         
-         start_set = []
-         heapq.heappush(start_set, (0,self.start))
-         path = {}
+    def find_path(self, start, goal):
 
-         g_score = {self.start: 0}
-         f_score = {self.start:0}
+        open_set = []
+        heapq.heappush(open_set, (0,start))
+        visited = {}
 
-         while start_set:
-              pass 
-              ## add more later
+        g_score = {start:0}
+        f_score = {start: self.heuristic(start,goal)}
+
+        while open_set:
+            _, current = heapq.heappop(open_set)
+
+            if current == goal:
+                AStar.pathing.append(self.reconstruct_path(start, goal))
+                return self.reconstruct_path(visited, current)
+            
+            for neighbor in self.get_neighbors(current):
+
+                new_g = g_score[current] + 10
+
+                if new_g < g_score.get(neighbor, float('inf')):
+                    visited[neighbor] = current
+                    g_score[neighbor] = new_g
+                    f_score[neighbor] = new_g + self.heuristic(neighbor, goal)
+                    heapq.heappush(open_set, (f_score[neighbor], neighbor))
+
+        return None
+    
+    def reconstruct_path(self, came_from, current):
+        """Reconstructs path from goal to start."""
+        path = [current]
+        while current in came_from:
+            current = came_from[current]
+            path.append(current)
+        path.reverse()
+        return path
+
+              
+
 

@@ -10,6 +10,7 @@ from AStar_Alg import AStar # IMPORT A* TO USE FUNCTIONS WITHIN THE CLASS
 from Dijkstra_Alg import Dijkstra # IMPORT DIJKSTRA TO USE FUNCTIONS WITHIN THE CLASS
 from ward_coords import ward_coords # IMPORT VARIABLES
 from diplay import maze_class # IMPORT MAZE DATA for GUI purposes
+import time
 ### -----------------------------------------------------
 
 # Establishing ward priority dictionary, 5 being highest priority, 1 being lowest priority
@@ -49,32 +50,28 @@ def inputcleanup(line):    # Cleans up the input line by removing unnecessary te
         raise ValueError("Invalid input line format")
 
 def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
-    start_coord, targets = get_coordinates(start_pos, delivery_loca,coordinates)
-    current = start_coord
 
+    start_coord, targets = get_coordinates(start_pos, delivery_loca, coordinates)
+    current = start_coord
     maze_class.startposition = start_coord  # Set the agent's starting position for GUI
+    print(targets)
 
     # A* algorithm selection
     if algo == "A*": 
         print("A* algorithm has been selected!")
         algo_select = AStar(maze)
         # for each target in the delivery locations, find the path from current to target
-        for target in targets:
+        for target in targets: # FOR EACH TARGET IN DELIVERY LOCATIONS, FIND PATH FROM CURRENT --> TARGET
             print(f"Finding a path from {current} to {target}")
-            
             path = algo_select.find_path(current, target)
-
-            
-            ## start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
-            ## a_star = AStar(start_coord, actual_coords)
-
-            print(f" A path had been found in ({len(path)}) steps")
+            time.sleep(2.5)
+            print(f"A path had been found in {len(path)} steps")
+            time.sleep(1)
             #change the current position for next target to current
             current = target
 
-        # runs the maze GUI upon completetion of A* algorithm
-
-        maze_class.run_maze()
+        maze_class.route = algo_select.pathing
+        maze_class.run_maze() # RUNS THE MAZE GUI UPON COMPLETION OF A* ALGORITHM
 
     # Dijkstra's algorithm selection
     elif algo == "Dijkstra":
@@ -83,24 +80,22 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
         # for each target in the delivery locations, find the path from current to target
         for target in targets:
             print(f"Finding a path from {current} to {target}")
-            
+            time.sleep(2.5)
             path = algo_select.find_path(current,target)
             ##start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
             ##dijkstra = Dijkstra(start_coord, actual_coords)
-
-            print(f" A path had been found in ({len(path)}) steps")
+            print(f"A path had been found in {len(path)} steps")
+            time.sleep(1)
             #change the current position for next target to current
             current = target
 
-        # runs the maze GUI upon completetion of Dijkstra's algorithm
+        # runs the maze GUI upon complettion of Dijkstra's algorithm
         maze_class.route = algo_select.pathing
         maze_class.run_maze()
     
     else: 
         print("Invalid algorithm selected")
-        return
-    
-                         
+        return     
 
 # Reading the input of a file given 1 argument from the command prompt
 # said arguement is going to be inputfile.txt
@@ -170,8 +165,6 @@ def main():
     ## lines = read_input_files(input_file, ward_coords)
     maze = read_maze_file(map_file_path)
     algorithm_select(algorithm, start_location, delivery_locations, ward_coords, maze)
-
-    print("testing")
 
 ## ---------------------------------------------------
 
