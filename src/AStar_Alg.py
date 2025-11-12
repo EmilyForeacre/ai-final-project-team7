@@ -45,7 +45,7 @@ class AStar:
             _, current = heapq.heappop(open_set)
 
             if current == goal:
-                AStar.pathing.append(self.reconstruct_path(start, goal))
+                AStar.pathing.append(self.reconstruct_path(visited, current))
                 return self.reconstruct_path(visited, current)
             
             for neighbor in self.get_neighbors(current):
