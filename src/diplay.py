@@ -90,7 +90,7 @@ class maze_class:
         self.cells = [[Cell(x, y, maze_file[x][y] == 1) for y in range(self.cols)] for x in range(self.rows)]
 
         # setting up the canvase
-        self.cell_size = 25 # the size of each square
+        self.cell_size = 20 # the size of each square
         self.canvas = tk.Canvas(root, width=self.cols * self.cell_size, height=self.rows * self.cell_size, bg='white')
         self.canvas.pack()
 
@@ -111,10 +111,10 @@ class maze_class:
         for routes in maze_class.route:
             # Iterate through each position in the route
             for position in routes:
-                            # Update agent position, redraw agent as blue square
-                            self.canvas.create_rectangle(position[1] * self.cell_size, position[0] * self.cell_size, 
-                                        (position[1] + 1) * self.cell_size, (position[0] + 1) * self.cell_size, 
-                                        fill='navy', tags="agent")
+                    # Update agent position, redraw agent as blue square
+                    self.canvas.create_rectangle(position[1] * self.cell_size, position[0] * self.cell_size, 
+                        (position[1] + 1) * self.cell_size, (position[0] + 1) * self.cell_size, 
+                        fill='navy', tags="agent")
 
 
 
