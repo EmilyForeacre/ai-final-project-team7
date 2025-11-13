@@ -7,12 +7,12 @@ class AStar:
 
     pathing = [] # LIST TO STORE PATH FOR GUI PURPOSES
 
-    def __init__(self, maze):
+    def __init__(self, maze): # MAZE W/ ROWS AND COLUMNS
         self.maze = maze
         self.rows = len(maze)
         self.cols = len(maze[0])
 
-    def heuristic(self, start, goal):
+    def heuristic(self, start, goal): # HEURISTIC FUNCTION (MANHATTAN)
         return (abs(start[0] - goal[0]) + abs(start[1] - goal[1]))
     
     def get_neighbors(self, node):
@@ -32,7 +32,7 @@ class AStar:
 
         return neighbors
 
-    def find_path(self, start, goal):
+    def find_path(self, start, goal): # FIND PATH FUNCTION (MAIN FUNCTION)
 
         open_set = []
         heapq.heappush(open_set, (0,start))
@@ -58,9 +58,9 @@ class AStar:
                     f_score[neighbor] = new_g + self.heuristic(neighbor, goal)
                     heapq.heappush(open_set, (f_score[neighbor], neighbor))
 
-        return None
+        return None # IF NO PATH IS FOUND, RETURN NONE
     
-    def reconstruct_path(self, came_from, current):
+    def reconstruct_path(self, came_from, current): # PATH TO RECONSTRUCT THE PATH FROM GOAL --> START
         """Reconstructs path from goal to start."""
         path = [current]
         while current in came_from:
