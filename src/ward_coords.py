@@ -15,5 +15,6 @@ ward_coords = {
         "Medical Ward": (44,34),
         "General Ward": (14,17),
         "Admissions": (11,46),
-        "Isolation Ward": (20,35)
+        "Isolation Ward": (20,35),
+        "Emergency Ward": (40,1)
     }
