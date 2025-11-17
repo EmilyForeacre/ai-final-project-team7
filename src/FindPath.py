@@ -55,19 +55,35 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
     current = start_coord
     maze_class.startposition = start_coord  # Set the agent's starting position for GUI
 
+    completed = []
+    failed = []
+
+    def name(c): 
+        return coord_to_name(c, coordinates)
+    
     # A* algorithm selection
     if algo == "A*": 
         print("A* algorithm has been selected!")
         algo_select = AStar(maze)
+
         # for each target in the delivery locations, find the path from current to target
         for target in targets: # FOR EACH TARGET IN DELIVERY LOCATIONS, FIND PATH FROM CURRENT --> TARGET
-            print(f"Finding a path from {current} to {target}")
+            print(f"Finding a path from {name(current)} to {name(target)}")
             path = algo_select.find_path(current, target)
             time.sleep(2.5)
+            
+            path = algo_select.find_path(current, target)
+
+            if not path:
+                print(f"FAILURE: Was unable to reach {name(target)}.")
+                failed.append(target)
+                continue
+
             print(f"A path has been found in {len(path)} steps!")
             time.sleep(1)
             #change the current position for next target to current
             current = target
+            completed.append(target)
 
         maze_class.route = algo_select.pathing
         maze_class.run_maze() # RUNS THE MAZE GUI UPON COMPLETION OF A* ALGORITHM
@@ -78,23 +94,41 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
         algo_select = Dijkstra(maze)
         # for each target in the delivery locations, find the path from current to target
         for target in targets:
-            print(f"Finding a path from {current} to {target}")
+            print(f"Finding a path from {name(current)} to {name(target)}")
             time.sleep(2.5)
+
             path = algo_select.find_path(current,target)
+            
+            if not path:
+                print(f"FAILURE: Was unable to reach {name(target)}.")
+                failed.append(target)
+                continue
             ##start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
             ##dijkstra = Dijkstra(start_coord, actual_coords)
             print(f"A path has been found in {len(path)} steps!")
             time.sleep(1)
             #change the current position for next target to current
             current = target
+            completed.append(target)
 
         # runs the maze GUI upon complettion of Dijkstra's algorithm
         maze_class.route = algo_select.pathing
         maze_class.run_maze()
-    
-    else: 
-        print("Invalid algorithm selected")
-        return     
+
+    if not completed:
+        print("TOTAL FAILURE: Robot could not complete ANY deliveries.")
+        print("Unreachable wards:")
+        for f in failed:
+            print(" -", name(f))
+        sys.exit(1)
+
+    if failed:
+        print("WARNING: Some wards were unreachable:")
+        for f in failed:
+            print(" -", name(f))
+    else:
+        print("SUCCESS: All deliveries completed.")
+       
 
 # Reading the input of a file given 1 argument from the command prompt
 # said arguement is going to be inputfile.txt
@@ -146,6 +180,12 @@ def get_ward_name(coord, coordinates):
         if c == coord:
             return name
         return str(coord)
+    
+def coord_to_name(coord, coordinates):
+    for name, c in coordinates.items():
+        if c == coord:
+            return name
+    return str(coord) 
 
 def get_coordinates(start_location, d_locations, coordinates):
     actual_start = coordinates[start_location] if start_location in coordinates else "Error: Room not found."
