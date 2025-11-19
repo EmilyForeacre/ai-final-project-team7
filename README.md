@@ -13,6 +13,15 @@ Start location: Admissions
 Delivery locations: Hematology,ICU,Oncology
 ```
 
+## Program running
+### A* algorithm
+
+
+### Dijkstra's Algorithm
+
+
+### Example of a Failed path find
+
 ## A brief summery of what each team member has worked on since the beginning of the project
 ### Emily 
 - Created the 30x30 and 49x49 map
