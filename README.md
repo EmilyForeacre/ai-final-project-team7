@@ -3,7 +3,7 @@ This project was created to help a robot nurse find its way quickly and efficien
 
 To run this project, simply download the files and run the command.
 ```
-python FindPath.py inputfile.txt
+python FindPath.py inputfile.txt maze1.txt
 ```
 To change the algorithm, start position, and delivery locations, open the inputfile.txt and change the values after the colon. **The program will not work if the statements before the colon or the colon itself is removed.**
 
