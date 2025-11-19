@@ -19,7 +19,7 @@ Delivery locations: Hematology,ICU,Oncology
 
 ![A* output](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/astaroutput.png)
 
-**Description**: The program first find the algoritm selected, finds the start position, then reads and reorders the different delivery locations. In the case of this file, it was ordered as Admissions, Oncology, Hematology. The algorithm then finds the route to the first location, sets that to the current location and repeats the process until the program completes all locations.
+**Description**: The program first find the algoritm selected, finds the start position, then reads and reorders the different delivery locations. In the case of this file, it was ordered as Admissions, Oncology, Hematology. The algorithm then finds the route to the first location, sets that to the current location and repeats the process until the program completes all locations. Since it has its start location inside the list, it will go there first at all times, even if the priority is lower, as can be seen with Admissions.
 
 ### Dijkstra's Algorithm
 ![Dijkstra's maze](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/Dijkstrasmaze.png)
