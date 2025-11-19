@@ -17,10 +17,17 @@ Delivery locations: Hematology,ICU,Oncology
 ### A* algorithm
 ![A* maze](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/Astarmaze.png)
 
-### Dijkstra's Algorithm
+![A* output](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/astaroutput.png)
 
+### Dijkstra's Algorithm
+![Dijkstra's maze](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/Dijkstrasmaze.png)
+
+![Dijstra's output](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/dijkstrasoutput.png)
 
 ### Example of a Failed path find
+![Failed maze](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/failmaze.png)
+
+![Failed output](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/failmazeoutput.png)
 
 ## A brief summery of what each team member has worked on since the beginning of the project
 Each member did about 1/3rd of the work
