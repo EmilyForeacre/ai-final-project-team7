@@ -23,6 +23,7 @@ Delivery locations: Hematology,ICU,Oncology
 ### Example of a Failed path find
 
 ## A brief summery of what each team member has worked on since the beginning of the project
+Each member did about 1/3rd of the work
 ### Emily 
 - Created the 30x30 and 49x49 map
 - Created a priority dictionary of different
