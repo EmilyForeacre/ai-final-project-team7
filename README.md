@@ -18,18 +18,21 @@ Delivery locations: Hematology,ICU,Oncology
 ![A* maze](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/Astarmaze.png)
 
 ![A* output](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/astaroutput.png)
+
 Description: The program first find the algoritm selected, finds the start position, then reads and reorders the different delivery locations. In the case of this file, it was ordered as Admissions, Oncology, Hematology. The algorithm then finds the route to the first location, sets that to the current location and repeats the process until the program completes all locations.
 
 ### Dijkstra's Algorithm
 ![Dijkstra's maze](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/Dijkstrasmaze.png)
 
 ![Dijstra's output](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/dijkstrasoutput.png)
+
 Description: The program first find the algoritm selected, finds the start position, then reads and reorders the different delivery locations. In the case of this file, it was ordered as ICU, Oncology, Hematology. The algorithm then finds the route to the first location, sets that to the current location and repeats the process until the program completes all locations.
 
 ### Example of a Failed path find
 ![Failed maze](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/failmaze.png)
 
 ![Failed output](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/failmazeoutput.png)
+
 Description: A* algoritm was selected, and the program successfully found its way to the first location, but was blocked from getting to Oncology from the ICU. As a result, it moves on to the next location, Hematology, and attempts to get there, which it does successfully. 
 
 ## A brief summery of what each team member has worked on since the beginning of the project
