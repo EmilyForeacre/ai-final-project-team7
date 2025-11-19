@@ -209,7 +209,7 @@ def main():
 
 if __name__ == "__main__":
     input_file = sys.argv[1] # INPUT FILE
-    map_file_path = "49x49gridmazematrix.txt" # MAZE FILE
+    map_file_path = sys.argv[2] # MAZE FILE
     ## coordinates = ward_coords # WARD COORDINATES FROM "ward_coords.py"
     # ward_priority = locaPriority(ward_priority) **** CHECK!!!!! ******
     main() # MAIN FUNCTION
