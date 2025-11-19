@@ -15,7 +15,7 @@ Delivery locations: Hematology,ICU,Oncology
 
 ## Program running
 ### A* algorithm
-![](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/Astarmaze.png)
+![A* maze](https://github.com/SJUCS/ai-final-project-team7/blob/main/pictures/Astarmaze.png)
 
 ### Dijkstra's Algorithm
 
