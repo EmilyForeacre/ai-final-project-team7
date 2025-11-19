@@ -33,9 +33,22 @@ ward_priority = {
 ## -----------------------------------------------------
 
 # LocaPriority function sorts delivery locations based on ward priority established by the ward_priority dictionary
-def locaPriority(delivery_loca):
+def locaPriority(delivery_loca, start_location):
     # Sort delivery locations based on ward priority
+    
+    # Store current priority of start location
+    currprio = 0
+    ward = ""
+
+    for loc in delivery_loca:
+        if loc == start_location:
+            currprio = ward_priority.get(loc, 0)
+            ward = loc
+            ward_priority[loc] = 6  # Highest priority for start location
+
     sorted_locations = sorted(delivery_loca, key=lambda loc: ward_priority.get(loc, 0), reverse=True)
+
+    ward_priority[ward] = currprio  # Restore original priority
     return sorted_locations
 
 def inputcleanup(line):    # Cleans up the input line by removing unnecessary text
@@ -145,7 +158,7 @@ def read_input_files(inputfile):
                 algorithm = inputcleanup(f.readline())
                 start_location = inputcleanup(f.readline())
                 delivery_locations = inputcleanup(f.readline())
-                delivery_locations = locaPriority(delivery_locations)
+                delivery_locations = locaPriority(delivery_locations, start_location)
                 return algorithm, start_location, delivery_locations
                 # for now, simply call the algorithm_select function and print the algorithm selected)
                 ## algorithm_select(algorithm, start_location, delivery_locations, coordinates)
