@@ -2,6 +2,7 @@
 
 import tkinter as tk
 import numpy as np
+import time
 
 # Cell 
 class Cell:
@@ -105,7 +106,8 @@ class maze_class:
 
 
     def move_agent(self, path):
-
+        listofColors = ['navy', 'blue', 'deepskyblue', 'cyan', 'lightgreen', 'green', 'yellow', 'orange', 'red', 'magenta', 'purple']
+        colorIndex = 0
         # maze_class.router contains the routes to each individual target
         # Iterate through each route
         for routes in maze_class.route:
@@ -114,7 +116,11 @@ class maze_class:
                     # Update agent position, redraw agent as blue square
                     self.canvas.create_rectangle(position[1] * self.cell_size, position[0] * self.cell_size, 
                         (position[1] + 1) * self.cell_size, (position[0] + 1) * self.cell_size, 
-                        fill='navy', tags="agent")
+                        fill=listofColors[colorIndex], tags="agent")
+                    time.sleep(0.1)
+                    self.root.update()
+            colorIndex = colorIndex + 1
+            # Pause between routes 
 
 
 
