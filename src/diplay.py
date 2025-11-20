@@ -3,6 +3,7 @@
 import tkinter as tk
 import numpy as np
 import time
+import random
 
 # Cell 
 class Cell:
@@ -107,7 +108,8 @@ class maze_class:
 
     def move_agent(self, path):
         listofColors = ['navy', 'blue', 'deepskyblue', 'cyan', 'lightgreen', 'green', 'yellow', 'orange', 'red', 'magenta', 'purple']
-        colorIndex = 0
+
+        colorIndex = random.randint(0, len(listofColors) - 1)
         # maze_class.router contains the routes to each individual target
         # Iterate through each route
         for routes in maze_class.route:
@@ -119,7 +121,7 @@ class maze_class:
                         fill=listofColors[colorIndex], tags="agent")
                     time.sleep(0.1)
                     self.root.update()
-            colorIndex = colorIndex + 1
+            colorIndex = random.randint(0, len(listofColors) - 1)
             # Pause between routes 
 
 
