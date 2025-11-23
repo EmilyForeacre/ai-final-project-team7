@@ -74,7 +74,7 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
         print("WARNING: No starting position detected. Please set a valid starting position.")
         sys.exit(1)
 
-    if start_pos not in delivery_loca:
+    if start_pos not in ward_priority:
         print("WARNING: Starting position does not exist.")
         sys.exit(1)
 
