@@ -1,0 +1,3 @@
+Delivery algorithm: A*
+Start location: Hematology
+Delivery locations: Admissions,General Ward,ER

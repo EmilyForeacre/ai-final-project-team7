@@ -3,14 +3,15 @@
 ## CSC 362
 ## PAUL ANDERSON, EMILY FOREACRE, ETHAN LAMPONE
 
+## ALL IMPORTS NEEDED FOR THE MAIN FILE *******
 ### -----------------------------------------------------
-import sys
-import heapq
+import sys # FOR FILE INPUT READING
+import heapq # TO STORE LOCATION OF BOTH ALGORITHMS
 from AStar_Alg import AStar # IMPORT A* TO USE FUNCTIONS WITHIN THE CLASS
 from Dijkstra_Alg import Dijkstra # IMPORT DIJKSTRA TO USE FUNCTIONS WITHIN THE CLASS
 from ward_coords import ward_coords # IMPORT VARIABLES
 from diplay import maze_class # IMPORT MAZE DATA for GUI purposes
-import time
+import time 
 ### -----------------------------------------------------
 
 # Establishing ward priority dictionary, 5 being highest priority, 1 being lowest priority
@@ -66,6 +67,7 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
 
     start_coord, targets = get_coordinates(start_pos, delivery_loca, coordinates)
     current = start_coord
+
     maze_class.startposition = start_coord  # Set the agent's starting position for GUI
 
     completed = []
@@ -80,11 +82,12 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
         algo_select = AStar(maze)
 
         # for each target in the delivery locations, find the path from current to target
-        for target in targets: # FOR EACH TARGET IN DELIVERY LOCATIONS, FIND PATH FROM CURRENT --> TARGET
+        for target in targets:
+  
+            ward_name = coord_to_name(target,coordinates)
+             # FOR EACH TARGET IN DELIVERY LOCATIONS, FIND PATH FROM CURRENT --> TARGET
             print(f"Finding a path from {name(current)} to {name(target)}")
-            path = algo_select.find_path(current, target)
             time.sleep(2.5)
-            
             path = algo_select.find_path(current, target)
 
             if not path:
@@ -94,11 +97,16 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
 
             print(f"A path has been found in {len(path)} steps!")
             time.sleep(1)
-            #change the current position for next target to current
+            # change the current position for next target to current
             current = target
             completed.append(target)
 
-        maze_class.route = algo_select.pathing
+        # maze_class.route = algo_select.pathing ## ORIGINAL **** 11/23/25
+        maze_class.route = []
+        for target in completed:
+            wardName = name(target)
+            maze_class.route.append((algo_select.pathing.pop(0), wardName))
+            
         maze_class.run_maze() # RUNS THE MAZE GUI UPON COMPLETION OF A* ALGORITHM
 
     # Dijkstra's algorithm selection
@@ -107,9 +115,9 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
         algo_select = Dijkstra(maze)
         # for each target in the delivery locations, find the path from current to target
         for target in targets:
+
             print(f"Finding a path from {name(current)} to {name(target)}")
             time.sleep(2.5)
-
             path = algo_select.find_path(current,target)
             
             if not path:

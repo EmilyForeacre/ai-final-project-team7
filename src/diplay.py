@@ -5,6 +5,22 @@ import numpy as np
 import time
 import random
 
+WARD_COLORS = {
+
+    "ICU":"#F2B446",
+    "ER": "#EFF246",
+    "Oncology": "#128C1D",
+    "Burn Ward": "#A254DE",
+    "Surgical Ward": "#EC63E1",
+    "Maternity Ward": "#5A95B0",
+    "Hematology": "#E37C40",
+    "Pediatric Ward": "#98F527",
+    "Medical Ward": "#94BE1D",
+    "General Ward": "#C93322",
+    "Admissions": "#A69897",
+    "Isolation Ward": "#B2CDD9"
+}
+
 # Cell 
 class Cell:
     # simple definition of a cell in the maze, including x,y, and if it is a wall.
@@ -106,25 +122,48 @@ class maze_class:
                 self.canvas.create_rectangle(y * self.cell_size, x * self.cell_size, (y + 1) * self.cell_size, (x + 1) * self.cell_size, fill=color)
 
 
-    def move_agent(self, path):
-        listofColors = ['navy', 'blue', 'deepskyblue', 'cyan', 'lightgreen', 'green', 'yellow', 'orange', 'red', 'magenta', 'purple']
+    # def move_agent(self, path):
+    #     listofColors = ['navy', 'blue', 'deepskyblue', 'cyan', 'lightgreen', 'green', 'yellow', 'orange', 'red', 'magenta', 'purple']
 
-        colorIndex = random.randint(0, len(listofColors) - 1)
-        # maze_class.router contains the routes to each individual target
-        # Iterate through each route
-        for routes in maze_class.route:
-            # Iterate through each position in the route
-            for position in routes:
-                    # Update agent position, redraw agent as blue square
-                    self.canvas.create_rectangle(position[1] * self.cell_size, position[0] * self.cell_size, 
-                        (position[1] + 1) * self.cell_size, (position[0] + 1) * self.cell_size, 
-                        fill=listofColors[colorIndex], tags="agent")
-                    time.sleep(0.1)
-                    self.root.update()
-            colorIndex = random.randint(0, len(listofColors) - 1)
-            # Pause between routes 
+    #     colorIndex = random.randint(0, len(listofColors) - 1)
+    #     # maze_class.router contains the routes to each individual target
+    #     # Iterate through each route
+    #     for routes in maze_class.route:
+    #         # Iterate through each position in the route
+    #         for position in routes:
+    #                 # Update agent position, redraw agent as blue square
+    #                 self.canvas.create_rectangle(position[1] * self.cell_size, position[0] * self.cell_size, 
+    #                     (position[1] + 1) * self.cell_size, (position[0] + 1) * self.cell_size, 
+    #                     fill=listofColors[colorIndex], tags="agent")
+    #                 time.sleep(0.1)
+    #                 self.root.update()
+    #         colorIndex = random.randint(0, len(listofColors) - 1)
 
+    def move_agent(self, event=None):
+        for path, wardName in maze_class.route:
 
+            color = WARD_COLORS.get(wardName, "black")  # default fallback
+
+            for position in path:
+                self.canvas.create_rectangle(
+                    position[1] * self.cell_size,
+                    position[0] * self.cell_size,
+                    (position[1] + 1) * self.cell_size,
+                    (position[0] + 1) * self.cell_size,
+                    fill=color,
+                    tags= ("agent","path")
+                )
+                time.sleep(0.1)
+                self.root.update()
+
+            time.sleep(2.25)
+
+            self.canvas.delete("path")
+            self.root.update()
+
+        if (path, wardName) == maze_class.route[-1]:
+            self.root.destroy()
+            return
 
     def run_maze():
         # setting the root and title

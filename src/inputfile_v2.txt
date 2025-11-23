@@ -1,3 +1,3 @@
 Delivery algorithm: A*
 Start location: Admissions
-Delivery locations: Hematology,ICU,Oncology,Admissions
+Delivery locations: Hematology,ICU,Oncology
