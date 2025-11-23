@@ -46,6 +46,7 @@ def locaPriority(delivery_loca, start_location):
             currprio = ward_priority.get(loc, 0)
             ward = loc
             ward_priority[loc] = 6  # Highest priority for start location
+            print("Same start and delivery location found! location:", ward)
 
     sorted_locations = sorted(delivery_loca, key=lambda loc: ward_priority.get(loc, 0), reverse=True)
 
