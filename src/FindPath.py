@@ -10,7 +10,7 @@ import heapq # TO STORE LOCATION OF BOTH ALGORITHMS
 from AStar_Alg import AStar # IMPORT A* TO USE FUNCTIONS WITHIN THE CLASS
 from Dijkstra_Alg import Dijkstra # IMPORT DIJKSTRA TO USE FUNCTIONS WITHIN THE CLASS
 from ward_coords import ward_coords # IMPORT VARIABLES
-from diplay import maze_class # IMPORT MAZE DATA for GUI purposes
+from display import maze_class # IMPORT MAZE DATA for GUI purposes
 import time 
 ### -----------------------------------------------------
 
@@ -46,7 +46,6 @@ def locaPriority(delivery_loca, start_location):
             currprio = ward_priority.get(loc, 0)
             ward = loc
             ward_priority[loc] = 6  # Highest priority for start location
-            print("Same start and delivery location found! location:", ward)
 
     sorted_locations = sorted(delivery_loca, key=lambda loc: ward_priority.get(loc, 0), reverse=True)
 
@@ -70,6 +69,10 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
     current = start_coord
 
     maze_class.startposition = start_coord  # Set the agent's starting position for GUI
+
+    if algo != "A*" or algo != "Dijkstra":
+        print("WARNING: Algorithm is not valid. Please set a valid algorithm (A* or Dijkstra)")
+        sys.exit(1)
 
     if not start_pos:
         print("WARNING: No starting position detected. Please set a valid starting position.")
