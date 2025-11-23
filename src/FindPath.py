@@ -70,6 +70,14 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
 
     maze_class.startposition = start_coord  # Set the agent's starting position for GUI
 
+    if not start_pos:
+        print("WARNING: No starting position detected. Please set a valid starting position.")
+        sys.exit(1)
+
+    if start_pos not in delivery_loca:
+        print("WARNING: Starting position does not exist.")
+        sys.exit(1)
+
     completed = []
     failed = []
 

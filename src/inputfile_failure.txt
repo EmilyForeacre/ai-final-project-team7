@@ -1,3 +1,0 @@
-Delivery algorithm: A*
-Start location: Hematology
-Delivery locations: Admissions,ICU,Oncology, Emergency Ward
