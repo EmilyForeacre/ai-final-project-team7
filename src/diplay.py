@@ -161,10 +161,6 @@ class maze_class:
             self.canvas.delete("path")
             self.root.update()
 
-        if (path, wardName) == maze_class.route[-1]:
-            self.root.destroy()
-            return
-
     def run_maze():
         # setting the root and title
         root = tk.Tk()

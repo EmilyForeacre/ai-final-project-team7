@@ -103,6 +103,7 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
 
         # maze_class.route = algo_select.pathing ## ORIGINAL **** 11/23/25
         maze_class.route = []
+
         for target in completed:
             wardName = name(target)
             maze_class.route.append((algo_select.pathing.pop(0), wardName))
@@ -132,9 +133,14 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
             current = target
             completed.append(target)
 
-        # runs the maze GUI upon complettion of Dijkstra's algorithm
-        maze_class.route = algo_select.pathing
-        maze_class.run_maze()
+        # maze_class.route = algo_select.pathing ## ORIGINAL **** 11/23/25
+        maze_class.route = []
+        
+        for target in completed:
+            wardName = name(target)
+            maze_class.route.append((algo_select.pathing.pop(0), wardName))
+            
+        maze_class.run_maze() # RUNS THE MAZE GUI UPON COMPLETION OF DIJKSTRA ALGORITHM
 
     if not completed:
         print("TOTAL FAILURE: Robot could not complete ANY deliveries.")
