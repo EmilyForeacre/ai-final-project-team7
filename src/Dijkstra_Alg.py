@@ -28,7 +28,7 @@ class Dijkstra:
             x,y = current
             for dx, dy in [(-1,0), (1,0), (0,-1), (0,1)]:
                 nx, ny = x+dx, y+dy
-                if 0 <= nx < self.rows and 0 <= ny < self.cols and self.maze[nx][ny] == 0:
+                if 0 <= nx < self.rows and 0 <= ny < self.cols and self.maze[nx][ny] != 1:
                     new_cost = cost + 1
                     if (nx, ny) not in dist or new_cost < dist[(nx,ny)]:
                         dist[(nx,ny)] = new_cost

@@ -13,6 +13,7 @@ class AStar:
         self.cols = len(maze[0])
 
     def heuristic(self, start, goal): # HEURISTIC FUNCTION (MANHATTAN)
+        
         return (abs(start[0] - goal[0]) + abs(start[1] - goal[1]))
     
     def get_neighbors(self, node):
@@ -50,7 +51,7 @@ class AStar:
             
             for neighbor in self.get_neighbors(current):
 
-                new_g = g_score[current] + 10
+                new_g = g_score[current] + 1
 
                 if new_g < g_score.get(neighbor, float('inf')):
                     visited[neighbor] = current
