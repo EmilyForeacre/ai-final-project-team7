@@ -119,8 +119,11 @@ class maze_class:
         for x in range(self.rows): 
             for y in range(self.cols): 
                 color = 'maroon' if self.maze[x][y] == 1 else 'white'
-                self.canvas.create_rectangle(y * self.cell_size, x * self.cell_size, (y + 1) * self.cell_size, (x + 1) * self.cell_size, fill=color)
-
+                self.canvas.create_rectangle(y * self.cell_size, x * self.cell_size,
+                            (y + 1) * self.cell_size, (x + 1) * self.cell_size, fill=color)
+                
+    def close_gui(self, event=None):
+        self.root.destroy()
 
     # def move_agent(self, path):
     #     listofColors = ['navy', 'blue', 'deepskyblue', 'cyan', 'lightgreen', 'green', 'yellow', 'orange', 'red', 'magenta', 'purple']
@@ -169,6 +172,7 @@ class maze_class:
         # running the maze
         app = maze_class(root, maze_class.maze_data)
         root.bind("<KeyPress>", app.move_agent)
+        root.bind("q", app.close_gui)
 
         root.mainloop()
 

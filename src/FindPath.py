@@ -65,21 +65,21 @@ def inputcleanup(line):    # Cleans up the input line by removing unnecessary te
 
 def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
 
+    gui = True
     start_coord, targets = get_coordinates(start_pos, delivery_loca, coordinates)
     current = start_coord
-
     maze_class.startposition = start_coord  # Set the agent's starting position for GUI
 
-    if algo != "A*" and algo != "Dijkstra":
+    if algo != "A*" and algo != "Dijkstra" and algo == "": # CONDITION FOR MISSING ALGORITHM 
         print(algo)
         print("WARNING: Algorithm is not valid. Please set a valid algorithm (A* or Dijkstra)")
         sys.exit(1)
 
-    if not start_pos:
+    if not start_pos: # CONDITION FOR MISSING STARTING LOCATION
         print("WARNING: No starting position detected. Please set a valid starting position.")
         sys.exit(1)
 
-    if start_pos not in ward_priority:
+    if start_pos not in ward_priority: # CONDITION FOR UNVALID STARTING LOCATION
         print("WARNING: Starting position does not exist.")
         sys.exit(1)
 
@@ -94,6 +94,8 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
         print("A* algorithm has been selected!")
         algo_select = AStar(maze)
 
+
+        duplicate_check(delivery_loca, start_pos, coordinates, targets)
         # for each target in the delivery locations, find the path from current to target
         for target in targets:
   
@@ -103,6 +105,7 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
             time.sleep(2.5)
             path = algo_select.find_path(current, target)
 
+            # IF THERE IS NO PATH TO A CERTAIN LOCATION, STATE IN CONSOLE
             if not path:
                 print(f"FAILURE: Was unable to reach {name(target)}.")
                 failed.append(target)
@@ -114,49 +117,60 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
             current = target
             completed.append(target)
 
-        # maze_class.route = algo_select.pathing ## ORIGINAL **** 11/23/25
-        maze_class.route = []
+        if targets == failed:
+                gui = False
 
-        for target in completed:
-            wardName = name(target)
-            maze_class.route.append((algo_select.pathing.pop(0), wardName))
+        if gui:
+            maze_class.route = []
+
+            for target in completed:
+                wardName = name(target)
+                maze_class.route.append((algo_select.pathing.pop(0), wardName))
             
-        maze_class.run_maze() # RUNS THE MAZE GUI UPON COMPLETION OF A* ALGORITHM
+            maze_class.run_maze() # RUNS THE MAZE GUI UPON COMPLETION OF A* ALGORITHM
 
     # Dijkstra's algorithm selection
     elif algo == "Dijkstra":
+
         print("Dijkstra's algorithm has been selected!")
         algo_select = Dijkstra(maze)
+        time.sleep(1.05)
+
+        duplicate_check(delivery_loca, start_pos, coordinates, targets)
+
         # for each target in the delivery locations, find the path from current to target
         for target in targets:
 
             print(f"Finding a path from {name(current)} to {name(target)}")
-            time.sleep(2.5)
+            time.sleep(2.0)
             path = algo_select.find_path(current,target)
             
             if not path:
                 print(f"FAILURE: Was unable to reach {name(target)}.")
                 failed.append(target)
+                time.sleep(0.55)
                 continue
-            ##start_coord, actual_coords = get_coordinates(start_pos, delivery_loca,coordinates)
-            ##dijkstra = Dijkstra(start_coord, actual_coords)
+
             print(f"A path has been found in {len(path)} steps!")
-            time.sleep(1)
+            time.sleep(1.15)
             #change the current position for next target to current
             current = target
             completed.append(target)
 
-        # maze_class.route = algo_select.pathing ## ORIGINAL **** 11/23/25
-        maze_class.route = []
+        if targets == failed:
+                gui = False
+ 
+        if gui:
+            maze_class.route = []
         
-        for target in completed:
-            wardName = name(target)
-            maze_class.route.append((algo_select.pathing.pop(0), wardName))
+            for target in completed:
+                wardName = name(target)
+                maze_class.route.append((algo_select.pathing.pop(0), wardName))
             
-        maze_class.run_maze() # RUNS THE MAZE GUI UPON COMPLETION OF DIJKSTRA ALGORITHM
+            maze_class.run_maze() # RUNS THE MAZE GUI UPON COMPLETION OF DIJKSTRA ALGORITHM
 
     if not completed:
-        print("TOTAL FAILURE: Robot could not complete ANY deliveries.")
+        print("TOTAL FAILURE: Robot could not complete ANY deliveries.\n")
         print("Unreachable wards:")
         for f in failed:
             print(" -", name(f))
@@ -213,7 +227,17 @@ def read_maze_file(maze):
         sys.exit(1)
 
     ## return maze # RETURN THE MAZE 
-    
+
+def duplicate_check(delivery_loc, start_pos, coordinates, targets):
+    for i in delivery_loc:
+        if start_pos == i:
+            same_loc = coordinates.get(start_pos)
+            print(f"{start_pos} in list of delivery locations. Delivering and removing ...")
+            time.sleep(1.05)
+        if coordinates[start_pos] in targets:
+            targets.remove(same_loc)
+            time.sleep(1.05)
+
 # get_ward_name fuction returns the name of the ward associated with the coord 11/10/2025
 def get_ward_name(coord, coordinates):
     for name, c in coordinates.items():
