@@ -70,7 +70,8 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
 
     maze_class.startposition = start_coord  # Set the agent's starting position for GUI
 
-    if algo != "A*" or algo != "Dijkstra":
+    if algo != "A*" and algo != "Dijkstra":
+        print(algo)
         print("WARNING: Algorithm is not valid. Please set a valid algorithm (A* or Dijkstra)")
         sys.exit(1)
 
@@ -242,6 +243,7 @@ def main():
     algorithm, start_location, delivery_locations = read_input_files(input_file)
     ## lines = read_input_files(input_file, ward_coords)
     maze = read_maze_file(map_file_path)
+    maze_class.maze_data = maze
     algorithm_select(algorithm, start_location, delivery_locations, ward_coords, maze)
 
 ## ---------------------------------------------------
