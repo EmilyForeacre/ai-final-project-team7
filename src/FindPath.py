@@ -69,9 +69,17 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
     start_coord, targets = get_coordinates(start_pos, delivery_loca, coordinates)
     current = start_coord
     maze_class.startposition = start_coord  # Set the agent's starting position for GUI
+    completed = []
+    failed = []
 
-    if algo != "A*" and algo != "Dijkstra" and algo == "": # CONDITION FOR MISSING ALGORITHM 
-        print(algo)
+    # IF THERE IS AN UNKNOWN DELIVERY LOCATION, REMOVE PRIOR TO FINDING PATHS.
+    for i in delivery_loca:
+        if i not in coordinates:
+            print(f"Unknown delivery location {i}. Removing ...")
+            time.sleep(1.05)
+            failed.append(i)
+
+    if algo != "A*" and algo != "Dijkstra": # CONDITION FOR MISSING ALGORITHM 
         print("WARNING: Algorithm is not valid. Please set a valid algorithm (A* or Dijkstra)")
         sys.exit(1)
 
@@ -80,11 +88,9 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
         sys.exit(1)
 
     if start_pos not in ward_priority: # CONDITION FOR UNVALID STARTING LOCATION
-        print("WARNING: Starting position does not exist.")
+        print("WARNING: Starting position does not exist. Set a valid starting position.")
+        print("Suggestions: Admissions, ER, etc.")
         sys.exit(1)
-
-    completed = []
-    failed = []
 
     def name(c): 
         return coord_to_name(c, coordinates)
@@ -94,12 +100,12 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
         print("A* algorithm has been selected!")
         algo_select = AStar(maze)
 
-
+        # CHECKS FOR ANY DUPLICATES --> REMOVES IF THERE IS ANY
         duplicate_check(delivery_loca, start_pos, coordinates, targets)
         # for each target in the delivery locations, find the path from current to target
+
         for target in targets:
-  
-            ward_name = coord_to_name(target,coordinates)
+
              # FOR EACH TARGET IN DELIVERY LOCATIONS, FIND PATH FROM CURRENT --> TARGET
             print(f"Finding a path from {name(current)} to {name(target)}")
             time.sleep(2.5)
@@ -117,6 +123,7 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
             current = target
             completed.append(target)
 
+        # IF FAILED PATHS == TARGETS --> GUI IS FALSE AND WONT SHOW AT ALL.
         if targets == failed:
                 gui = False
 
@@ -177,7 +184,7 @@ def algorithm_select(algo, start_pos, delivery_loca, coordinates, maze):
         sys.exit(1)
 
     if failed:
-        print("WARNING: Some wards were unreachable:")
+        print("WARNING: Some wards were unreachable and/or unknown:")
         for f in failed:
             print(" -", name(f))
     else:
@@ -206,6 +213,7 @@ def read_input_files(inputfile):
 
             except Exception as e:
                 print(f"An error occurred while reading the file: {e}")
+                sys.exit(1)
 
     except FileNotFoundError:
         print("File not found. Please ensure the file exists.")
