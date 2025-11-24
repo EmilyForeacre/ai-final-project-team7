@@ -10,7 +10,7 @@ import heapq # TO STORE LOCATION OF BOTH ALGORITHMS
 from AStar_Alg import AStar # IMPORT A* TO USE FUNCTIONS WITHIN THE CLASS
 from Dijkstra_Alg import Dijkstra # IMPORT DIJKSTRA TO USE FUNCTIONS WITHIN THE CLASS
 from ward_coords import ward_coords # IMPORT VARIABLES
-from diplay import maze_class # IMPORT MAZE DATA for GUI purposes
+from display import maze_class # IMPORT MAZE DATA for GUI purposes
 import time 
 ### -----------------------------------------------------
 
