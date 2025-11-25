@@ -37,13 +37,18 @@ class AStar:
 
         open_set = []
         heapq.heappush(open_set, (0,start))
-        visited = {}
 
+        visited = {}
         g_score = {start:0}
         f_score = {start: self.heuristic(start,goal)}
+        closed_set = set()
 
         while open_set:
             _, current = heapq.heappop(open_set)
+
+            if current in closed_set:
+                continue
+            closed_set.add(current)
 
             if current == goal:
                 AStar.pathing.append(self.reconstruct_path(visited, current))
