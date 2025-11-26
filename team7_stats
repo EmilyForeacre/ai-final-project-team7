@@ -1,0 +1,20 @@
+
+These commands produce a list of every unique contributor to the repository and the total 
+number of commits each person has made.
+
+git shortlog -sn --all     
+git rev-list --count main
+
+
+
+Team 7 (160 commits)
+=====================
+git shortlog -sn --all   
+
+    84  ArroroMonk
+
+    39  ELampone
+    10  Ethan Lampone
+
+    18  EmilyBoo31
+     8  EmilyForeacre
